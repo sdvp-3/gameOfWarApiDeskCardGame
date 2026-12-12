@@ -1,0 +1,75 @@
+body{
+  background-image: url(images/table.png);
+  background-size: cover;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  margin: 0;
+  height: 100vh;
+  font-family: arial;
+}
+
+button{
+  background-color: #fff100;
+  border: none;
+  cursor: pointer;
+  height: 1.5em;
+  font-size: 1.5em;
+
+}
+button#new-deck{
+  align-self: flex-start;
+}
+
+section{
+margin-left: auto;
+margin-right: auto;
+
+}
+section>div{
+    height:220px;
+ width: calc(220px*5/7);
+  border:2px solid black;
+  border-radius: 5px;
+  margin-bottom: 50px;
+}
+
+.card-slot:nth-of-type(1){
+  margin-bottom: 50px;
+}
+
+
+img.card{
+  height: 100%;
+  width: 100%;
+}
+p{
+  margin: 0;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+
+}
+h1{
+  margin-right:auto ;
+  margin-left: auto;
+  color: aliceblue;
+}
+strong{
+ 
+align-self:center ;
+justify-content:end;
+ margin-right: auto;
+ margin-left: auto;
+  color: aliceblue;
+ 
+  
+}
+.top{
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+
+}
