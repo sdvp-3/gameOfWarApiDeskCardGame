@@ -1,4 +1,8 @@
 let deckId = "";
+let computerScore =0
+let myScore=0
+const compScores = document.getElementById('compscores')
+const myScores = document.getElementById('myscores')
 console.log(deckId);
 const nums = document.getElementById("remaining-numbers");
 function handleClick() {
@@ -38,7 +42,7 @@ buttonRender.addEventListener("click", () => {
  
 <img src=" ${data.cards[0].image}" class="card" />
 `;
-      sectionEl.children[3].innerHTML = `
+      sectionEl.children[2].innerHTML = `
  
 <img src=" ${data.cards[1].image}" class="card" />
 `;
@@ -72,11 +76,19 @@ function renderCards(card1, card2) {
 
   const card1Index = valueOptions.indexOf(card1.value);
   const card2Index = valueOptions.indexOf(card2.value);
+
   if (card1Index > card2Index) {
-    return "Computer is a Win!!";
+    computerScore++
+    compScores.textContent =computerScore
+    return "Computer is Win!";
+    
   } else if (card1Index < card2Index) {
-    return "You are a Win!!";
+    myScore++
+    myScores.textContent=myScore
+    return "You are Win!!";
   } else {
-    return "War!!";
+    return "War!";
   }
+
+
 }
