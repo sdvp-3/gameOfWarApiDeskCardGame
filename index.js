@@ -3,6 +3,7 @@ let computerScore =0
 let myScore=0
 const compScores = document.getElementById('compscores')
 const myScores = document.getElementById('myscores')
+const finalResult = document.getElementById('result')
 console.log(deckId);
 const nums = document.getElementById("remaining-numbers");
 function handleClick() {
@@ -53,6 +54,13 @@ buttonRender.addEventListener("click", () => {
 
       if (data.remaining === 0) {
         buttonRender.disabled = true;
+        if(myScore>computerScore){
+finalResult.textContent=`You won in the game with ${myScore} point`
+}else if(myScore<computerScore) {
+    finalResult.textContent=`The Computer won the game with ${computerScore} point`
+}else{
+    finalResult.textContent="It's tie game"
+}
       }
     });
 });
@@ -76,6 +84,7 @@ function renderCards(card1, card2) {
 
   const card1Index = valueOptions.indexOf(card1.value);
   const card2Index = valueOptions.indexOf(card2.value);
+
 
   if (card1Index > card2Index) {
     computerScore++
