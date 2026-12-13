@@ -6,16 +6,15 @@ const myScores = document.getElementById('myscores')
 const finalResult = document.getElementById('result')
 console.log(deckId);
 const nums = document.getElementById("remaining-numbers");
-function handleClick() {
-  fetch("https://apis.scrimba.com/deckofcards/api/deck/new/shuffle/")
-    .then((res) => res.json())
-    .then((data) => {
-      console.log(data);
+async function handleClick() {
+ const res=await fetch("https://apis.scrimba.com/deckofcards/api/deck/new/shuffle/")
+  const data =await res.json()
+
       deckId = data.deck_id;
       nums.textContent = `Remaining cards: ${data.remaining}`;
 
       buttonRender.disabled=false
-    });
+  
 }
 
 document.getElementById("new-deck").addEventListener("click", handleClick);
@@ -33,10 +32,10 @@ document.getElementById("new-deck").addEventListener("click", handleClick);
 const buttonRender = document.getElementById("buttonren");
 const sectionEl = document.getElementById("main-continer-for-cards");
 
-buttonRender.addEventListener("click", () => {
-  fetch(`https://apis.scrimba.com/deckofcards/api/deck/${deckId}/draw/?count=2`)
-    .then((res) => res.json())
-    .then((data) => {
+buttonRender.addEventListener("click",async () => {
+ const res =await fetch(`https://apis.scrimba.com/deckofcards/api/deck/${deckId}/draw/?count=2`)
+   const data = await res.json()
+   
       nums.textContent = `Remaining cards: ${data.remaining}`;
 
       sectionEl.children[1].innerHTML = `
@@ -62,10 +61,10 @@ finalResult.textContent=`You won in the game with ${myScore} point`
     finalResult.textContent="It's tie game"
 }
       }
-    });
+   
 });
 
-function renderCards(card1, card2) {
+ function renderCards(card1, card2) {
   const valueOptions = [
     "2",
     "3",
